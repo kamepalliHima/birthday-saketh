@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Saketh!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Birthday celebration video for Saketh">
+
+    <!-- ===== DARK FULL-BLEED CINEMATIC PHOTO LAYERS (Chapters 1, 3, 4, 5) ===== -->
+    <div class="photo-backdrop" id="photoBackdrop">
+      <!-- Subtle side portrait echo columns framing the widescreen composition -->
+      <div class="side-frame side-left" id="sideLeft"></div>
+      <div class="side-frame side-right" id="sideRight"></div>
+
+      <!-- Center full-bleed crossfading hero photo -->
+      <div class="hero-wrap">
+        <img class="hero-img active" id="heroA" alt="" />
+        <img class="hero-img" id="heroB" alt="" />
+      </div>
+
+      <!-- Subtle dark warm cinematic lighting & bottom gold fade -->
+      <div class="hero-vignette"></div>
+      <div class="night-light-glow"></div>
+    </div>
+
+    <!-- ===== GIANT PHOTO-FILLED NAME LAYER WITH FULL-BLEED BACKGROUND PHOTO ===== -->
+    <div class="name-scene" id="nameScene">
+      <div class="name-bg-img" id="nameBgImg"></div>
+      <div class="name-bg-scrim"></div>
+
+      <!-- Cute minimal hand-drawn doodles around the giant letters -->
+      <svg class="doodle doodle-heart" viewBox="0 0 80 72" aria-hidden="true">
+        <path
+          d="M40 64 C22 48, 8 36, 8 22 C8 12, 16 6, 25 6 C32 6, 37 10, 40 16 C43 10, 48 6, 55 6 C64 6, 72 12, 72 22 C72 36, 58 48, 40 64 Z"
+          fill="none"
+          stroke="#ffe28a"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="doodle doodle-note-top">Best Vibes</span>
+      <span class="doodle doodle-note-side">Always<br />Smiling</span>
+      <svg class="doodle doodle-sparkle" viewBox="0 0 60 60" aria-hidden="true">
+        <path
+          d="M30 4 L34 25 L56 30 L34 35 L30 56 L26 35 L4 30 L26 25 Z"
+          fill="none"
+          stroke="#c98a1c"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <!-- Giant SVG-masked cutout letters filled with real photos! -->
+      <div class="giant-name-wrap">
+        <svg class="giant-name-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LANGA">
+          <defs>
+            <clipPath id="langaClip">
+              <text
+                x="600"
+                y="328"
+                text-anchor="middle"
+                font-family="'Playfair Display', Georgia, serif"
+                font-weight="900"
+                font-size="300"
+                letter-spacing="14"
+              >LANGA</text>
+            </clipPath>
+          </defs>
+          <!-- Soft dark drop shadow behind the cutout word -->
+          <text
+            x="606"
+            y="336"
+            text-anchor="middle"
+            font-family="'Playfair Display', Georgia, serif"
+            font-weight="900"
+            font-size="300"
+            letter-spacing="14"
+            fill="rgba(0, 0, 0, 0.55)"
+          >LANGA</text>
+          <!-- Real photos clipped cleanly INSIDE every letter of LANGA (face-centered!) -->
+          <g clip-path="url(#langaClip)" id="namePhotoStrip">
+            <image href="assets/photos/8.jpg" x="30" y="92" width="230" height="270" preserveAspectRatio="xMidYMid slice" />
+            <image href="assets/photos/2.jpg" x="260" y="92" width="230" height="270" preserveAspectRatio="xMidYMid slice" />
+            <image href="assets/photos/6.jpg" x="490" y="92" width="230" height="270" preserveAspectRatio="xMidYMid slice" />
+            <image href="assets/photos/11.jpg" x="720" y="92" width="230" height="270" preserveAspectRatio="xMidYMid slice" />
+            <image href="assets/photos/7.jpg" x="950" y="92" width="230" height="270" preserveAspectRatio="xMidYMid slice" />
+          </g>
+          <!-- Crisp luminous gold outline so every letter pops over the dark photo background -->
+          <text
+            x="600"
+            y="328"
+            text-anchor="middle"
+            font-family="'Playfair Display', Georgia, serif"
+            font-weight="900"
+            font-size="300"
+            letter-spacing="14"
+            fill="none"
+            stroke="rgba(255, 226, 130, 0.92)"
+            stroke-width="3.5"
+          >LANGA</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===== EDITORIAL 3-PANEL TRIO COLLAGE SCENE (B&W sides + Color center + words!) ===== -->
+    <div class="trio-scene" id="trioScene">
+      <div class="trio-bg"></div>
+      <div class="trio-panels">
+        <div class="trio-panel trio-left"><img id="trioLeftImg" alt="" /></div>
+        <div class="trio-panel trio-center"><img id="trioCenterImg" alt="" /></div>
+        <div class="trio-panel trio-right"><img id="trioRightImg" alt="" /></div>
+      </div>
+      <div class="trio-scrim"></div>
+
+      <div class="trio-words-left" id="trioWordsLeft">
+        <span>KIND</span>
+        <span>HARDWORKING</span>
+        <span>FOCUSED</span>
+        <span>POSITIVE</span>
+        <span>GROWING</span>
+        <span>ALWAYS</span>
+      </div>
+
+      <div class="trio-note-right">
+        <p class="trio-script" id="trioScript">Best<br />Friend</p>
+        <svg class="trio-mini-heart" viewBox="0 0 80 72" aria-hidden="true">
+          <path d="M40 64 C22 48, 8 36, 8 22 C8 12, 16 6, 25 6 C32 6, 37 10, 40 16 C43 10, 48 6, 55 6 C64 6, 72 12, 72 22 C72 36, 58 48, 40 64 Z" fill="none" stroke="#ffe28a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="trio-words-mini">
+          <span>LAUGH</span>
+          <span>TRAVEL</span>
+          <span>SHINE</span>
+          <span>DREAM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTINUOUS SCROLLING PHOTO REEL SCENE (All 11 photos gliding smoothly!) ===== -->
+    <div class="scroll-scene" id="scrollScene">
+      <div class="scroll-bg"></div>
+      <div class="scroll-viewport">
+        <div class="scroll-track" id="scrollTrack"></div>
+      </div>
+      <div class="scroll-scrim"></div>
+    </div>
+
+    <!-- ===== FIREWORKS NIGHT SKY INTERLUDE SCENE (with full-bleed night photo!) ===== -->
+    <div class="sky-scene" id="skyScene">
+      <div class="sky-bg-img" id="skyBgImg"></div>
+      <div class="sky-stars"></div>
+      <div class="sky-glow"></div>
+    </div>
+
+    <!-- ===== COLORFUL FIREWORKS, CRACKERS & GOLDEN GLITTER RAIN CANVAS ===== -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- ===== TWO SIGNATURE GLOWING CIRCULAR PHOTO ORBS (TOP-LEFT & TOP-RIGHT) ===== -->
+    <div class="photo-orb orb-left" id="orbLeft">
+      <img id="orbLeftImg" src="assets/photos/10.jpg" alt="" />
+    </div>
+    <div class="photo-orb orb-right" id="orbRight">
+      <img id="orbRightImg" src="assets/photos/11.jpg" alt="" />
+    </div>
+
+    <!-- ===== PERSISTENT LUMINOUS GOLDEN BOTTOM TITLE BANNER ===== -->
+    <div class="bottom-banner" id="bottomBanner">
+      <p class="eyebrow">A SPECIAL CELEBRATION</p>
+      <h1 class="golden-script">Happy Birthday, Saketh!</h1>
+      <p class="subtitle">WISHING YOU A YEAR FULL OF LIGHT AND HAPPINESS</p>
+      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Video chapters"></div>
+    </div>
+
+    <!-- ===== STARTING TAP SCREEN: "Birthday Wishes" + Photo ===== -->
+    <div class="tap-overlay" id="tapOverlay">
+      <div class="tap-bg"></div>
+      <div class="tap-photo-ring">
+        <img src="assets/photos/8.jpg" alt="Saketh" />
+      </div>
+      <h2 class="tap-title">Birthday Wishes</h2>
+      <button class="tap-btn" id="btnTapStart" type="button">
+        <span>✨ Tap for Birthday Wishes ✨</span>
+      </button>
+    </div>
+
+    <!-- ===== SUBTLE BOTTOM-LEFT CIRCULAR MUSIC BUTTON (Matches Reference!) ===== -->
+    <div class="music-corner">
+      <button class="music-btn" id="btnMusic" type="button" title="Play / Mute music (click to start audio)">♫</button>
+      <label class="song-chip" id="songChip" title="Pick any Telugu MP3 song from your device">
+        <span id="songChipLabel">Add Telugu Song</span>
+        <input type="file" id="inpSong" accept="audio/*" hidden />
+      </label>
+    </div>
+
+    <!-- Tiny bottom-right fullscreen & pause toggle (whisper subtle) -->
+    <div class="util-corner">
+      <button class="util-btn" id="btnPause" type="button" title="Pause / Play (Space)">⏸</button>
+      <button class="util-btn" id="btnFullscreen" type="button" title="Fullscreen (F)">⛶</button>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js?v=17"></script>
+</body>
+</html>

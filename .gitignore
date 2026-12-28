@@ -1,0 +1,12 @@
+# Unused original source files (already converted cleanly inside assets/)
+*.HEIC
+*.heic
+3.jpeg
+image.png
+image copy*.png
+langa song.mpeg
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
