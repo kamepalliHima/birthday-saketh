@@ -782,12 +782,11 @@
     spawnBurst(e.clientX, Math.min(e.clientY, VH * 0.48), false);
   });
 
-  // Tap button (or tapping the overlay photo itself) starts the video + song!
+  // Tap specifically on the name "Saketh!" starts the video + song!
   els.btnTapStart.addEventListener('click', (e) => {
     e.stopPropagation();
     startExperience();
   });
-  els.tapOverlay.addEventListener('click', startExperience);
 
   // ---------- Main Animation Loop ----------
   function loop(ts) {

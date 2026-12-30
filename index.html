@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <main class="stage" id="stage" aria-label="Birthday celebration video for Saketh">
@@ -180,16 +180,19 @@
       <div class="slide-dots" id="slideDots" role="tablist" aria-label="Video chapters"></div>
     </div>
 
-    <!-- ===== STARTING TAP SCREEN: "Birthday Wishes" + Photo ===== -->
+    <!-- ===== STARTING TAP SCREEN: Photo + "Happy Birthday Saketh" (tap Saketh to start!) ===== -->
     <div class="tap-overlay" id="tapOverlay">
       <div class="tap-bg"></div>
       <div class="tap-photo-ring">
         <img src="assets/photos/8.jpg" alt="Saketh" />
       </div>
-      <h2 class="tap-title">Birthday Wishes</h2>
-      <button class="tap-btn" id="btnTapStart" type="button">
-        <span>✨ Tap for Birthday Wishes ✨</span>
-      </button>
+      <h2 class="tap-title">
+        Happy Birthday
+        <button class="tap-name-btn" id="btnTapStart" type="button" aria-label="Tap Saketh to start the video">
+          Saketh!
+        </button>
+      </h2>
+      <p class="tap-hint">Tap on Saketh ✨</p>
     </div>
 
     <!-- ===== SUBTLE BOTTOM-LEFT CIRCULAR MUSIC BUTTON (Matches Reference!) ===== -->
@@ -209,6 +212,6 @@
   </main>
 
   <div class="toast hidden" id="toast"></div>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
