@@ -319,10 +319,9 @@
         els.skyBgImg.style.backgroundImage = `url('${ch.bg}')`;
         els.skyBgImg.style.backgroundPosition = ch.bgPos || 'center 34%';
       }
-      for (let i = 0; i < 4; i++) {
-        spawnBurst(VW * (0.16 + i * 0.22), VH * (0.18 + (i % 2) * 0.14), false);
+      for (let i = 0; i < 5; i++) {
+        spawnBurst(VW * (0.16 + i * 0.17), VH * (0.2 + (i % 2) * 0.16), false);
       }
-      spawnNameRocket(VW * 0.5, VH * 0.24, 1.05);
       spawnGlitterShower(36);
     } else {
       els.photoBackdrop.style.opacity = '1';
@@ -343,9 +342,6 @@
 
       spawnBurst(VW * 0.34, VH * 0.26, false);
       spawnBurst(VW * 0.66, VH * 0.24, false);
-      if (ch.id === 'temple' || ch.id === 'grand-finale') {
-        spawnNameRocket(VW * 0.5, VH * 0.22, ch.id === 'grand-finale' ? 1.15 : 1.0);
-      }
     }
 
     updateDots();
@@ -361,42 +357,13 @@
     }, 180);
   }
 
-  // ---------- Firecracker Theme: Rockets, Multi-Color Bursts & "LANGA" Sparkler Cracker ----------
+  // ---------- Firecracker Theme: Rockets & Multi-Color Bursts ----------
   const ctx = els.fxCanvas.getContext('2d');
   let VW = window.innerWidth;
   let VH = window.innerHeight;
   let particles = [];
   let glitter = [];
-  let nameTimer = 0;
   let rocketTimer = 0;
-  let langaPoints = [];
-  let nameFlashes = []; // { x, y, text, life, maxLife, fontSize }
-
-  function buildLangaPoints() {
-    const off = document.createElement('canvas');
-    const ow = 460;
-    const oh = 130;
-    off.width = ow;
-    off.height = oh;
-    const octx = off.getContext('2d');
-    octx.clearRect(0, 0, ow, oh);
-    octx.fillStyle = '#ffffff';
-    octx.font = '900 104px "Outfit", "Arial Black", sans-serif';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.fillText('LANGA', ow / 2, oh / 2 + 4);
-    const img = octx.getImageData(0, 0, ow, oh).data;
-    const pts = [];
-    const step = 6;
-    for (let y = 0; y < oh; y += step) {
-      for (let x = 0; x < ow; x += step) {
-        if (img[(y * ow + x) * 4 + 3] > 140) {
-          pts.push({ dx: x - ow / 2, dy: y - oh / 2 });
-        }
-      }
-    }
-    langaPoints = pts;
-  }
 
   function resize() {
     VW = window.innerWidth;
@@ -408,7 +375,6 @@
   }
   window.addEventListener('resize', resize);
   resize();
-  buildLangaPoints();
 
   const FW_COLORS_DARK = [
     '#ffdd44', '#ff8c1a', '#ff3b30', '#ff3d9a', '#38e8ff', '#fff6c2', '#a855f7', '#5cff9d'
@@ -417,35 +383,12 @@
     '#ff9900', '#ff2e7a', '#00a8e8', '#8e2de2', '#ff5722', '#e0a800', '#00c48c'
   ];
 
-  // Fiery ascending rocket that explodes into either a cracker burst or the glowing word "LANGA"!
-  function spawnNameRocket(tx, ty, scale = 1) {
-    const safeX = Math.max(VW * 0.24, Math.min(VW * 0.76, tx));
-    const safeY = Math.max(VH * 0.14, Math.min(VH * 0.36, ty));
-    const sx = safeX + (Math.random() - 0.5) * 90;
-    particles.push({
-      kind: 'rocket',
-      isName: true,
-      x: sx,
-      y: VH + 16,
-      px: sx,
-      py: VH + 16,
-      vx: (safeX - sx) / 0.58,
-      vy: (safeY - (VH + 16)) / 0.58,
-      targetY: safeY,
-      scale,
-      color: '#ffdd55',
-      life: 0,
-      maxLife: 0.65
-    });
-  }
-
   function spawnRegularRocket() {
     const tx = VW * (0.1 + Math.random() * 0.8);
     const ty = VH * (0.1 + Math.random() * 0.38);
     const sx = tx + (Math.random() - 0.5) * 120;
     particles.push({
       kind: 'rocket',
-      isName: false,
       x: sx,
       y: VH + 14,
       px: sx,
@@ -458,60 +401,6 @@
       life: 0,
       maxLife: 0.6
     });
-  }
-
-  function spawnNameCracker(cx, cy, scale = 1) {
-    if (!langaPoints.length) buildLangaPoints();
-    const fitScale = Math.min((VW * 0.72) / 460, 1.15) * scale;
-    const crackerCols = ['#fff8c4', '#ffdd44', '#ff9d1a', '#ff4d2e', '#ff3d8c'];
-
-    // Center cracker flash bloom
-    particles.push({
-      kind: 'glow',
-      x: cx,
-      y: cy,
-      r: 165 * fitScale,
-      color: '#ff9d1a',
-      life: 0,
-      maxLife: 0.45,
-      light: false
-    });
-
-    // Subtle fiery glow text halo right behind the sparks so "LANGA" reads crisply!
-    nameFlashes.push({
-      x: cx,
-      y: cy,
-      text: 'LANGA',
-      life: 0,
-      maxLife: 2.2,
-      fontSize: Math.round(104 * fitScale)
-    });
-
-    // Firecracker spark particles forming every letter of "LANGA"!
-    for (let i = 0; i < langaPoints.length; i++) {
-      const pt = langaPoints[i];
-      const tx = cx + pt.dx * fitScale;
-      const ty = cy + pt.dy * fitScale;
-      particles.push({
-        kind: 'namespark',
-        x: cx,
-        y: cy,
-        px: cx,
-        py: cy,
-        tx,
-        ty,
-        vx: (Math.random() - 0.5) * 40,
-        vy: 0,
-        sz: 1.9 + Math.random() * 2.1,
-        phase: Math.random() * Math.PI * 2,
-        color: crackerCols[i % crackerCols.length],
-        life: 0,
-        maxLife: 2.0 + Math.random() * 0.6
-      });
-    }
-
-    // Ring of bonus golden sparks exploding around the word
-    spawnBurst(cx, cy, false);
   }
 
   function spawnBurst(cx, cy, isLightBg = false) {
@@ -594,31 +483,6 @@
   function updateCanvas(dt, nowSec) {
     ctx.clearRect(0, 0, VW, VH);
 
-    // Shimmering firecracker halo spelling "LANGA" inside the burst
-    const nextNF = [];
-    for (const nf of nameFlashes) {
-      nf.life += dt;
-      if (nf.life >= nf.maxLife) continue;
-      const p = nf.life / nf.maxLife;
-      const alpha = p < 0.14 ? p / 0.14 : Math.max(0, 1 - (p - 0.14) / 0.86);
-      ctx.save();
-      ctx.font = `900 ${nf.fontSize}px "Outfit", "Arial Black", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.globalAlpha = alpha * 0.88;
-      ctx.shadowColor = '#ff7b00';
-      ctx.shadowBlur = 32;
-      ctx.strokeStyle = '#ffdd55';
-      ctx.lineWidth = 2.5;
-      ctx.strokeText(nf.text, nf.x, nf.y);
-      ctx.fillStyle = '#fff5b8';
-      ctx.globalAlpha = alpha * 0.42;
-      ctx.fillText(nf.text, nf.x, nf.y);
-      ctx.restore();
-      nextNF.push(nf);
-    }
-    nameFlashes = nextNF;
-
     const nextP = [];
     for (const p of particles) {
       p.life += dt;
@@ -630,12 +494,11 @@
         p.py = p.y;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        // Blazing rocket fuse trail
         ctx.save();
         ctx.strokeStyle = p.color;
         ctx.shadowColor = '#ff9900';
         ctx.shadowBlur = 14;
-        ctx.lineWidth = p.isName ? 4 : 3;
+        ctx.lineWidth = 3;
         ctx.globalAlpha = 0.95;
         ctx.beginPath();
         ctx.moveTo(p.px - p.vx * 0.05, p.py - p.vy * 0.05);
@@ -643,7 +506,7 @@
         ctx.stroke();
         ctx.fillStyle = '#fffbe6';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.isName ? 4.5 : 3.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
         if (Math.random() < 0.75) {
@@ -654,39 +517,9 @@
           });
         }
         if (p.y <= p.targetY || p.life >= p.maxLife - 0.04) {
-          if (p.isName) spawnNameCracker(p.x, p.y, p.scale);
-          else spawnBurst(p.x, p.y, false);
+          spawnBurst(p.x, p.y, false);
           continue;
         }
-      } else if (p.kind === 'namespark') {
-        p.px = p.x;
-        p.py = p.y;
-        const prog = p.life / p.maxLife;
-        if (prog < 0.28) {
-          // Explode outward fast into the "LANGA" shape
-          const pull = 9.5 * dt;
-          p.x += (p.tx - p.x) * Math.min(1, pull);
-          p.y += (p.ty - p.y) * Math.min(1, pull);
-        } else if (prog < 0.68) {
-          // Shimmer & crackle while holding "LANGA" clearly readable!
-          p.x = p.tx + Math.sin(nowSec * 14 + p.phase) * 1.4;
-          p.y = p.ty + Math.cos(nowSec * 12 + p.phase) * 1.4;
-        } else {
-          // Drop away as glowing ember rain
-          p.vy += 170 * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-        }
-        const twinkle = 0.6 + 0.4 * Math.sin(nowSec * 22 + p.phase);
-        ctx.save();
-        ctx.globalAlpha = a * twinkle;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = '#ff8c00';
-        ctx.shadowBlur = 10;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.sz * 0.9, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
       } else if (p.kind === 'glow') {
         const rad = p.r * (0.4 + 0.9 * (p.life / p.maxLife));
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
@@ -940,15 +773,13 @@
     chapterIdx = 0;
     chapterElapsed = 0;
     goToChapter(0);
-    // Launch a giant "LANGA" firecracker right when they tap!
-    spawnNameRocket(VW * 0.5, VH * 0.24, 1.15);
   }
 
-  // Click/tap anywhere during playback to launch a live "LANGA" firecracker right there!
+  // Click/tap anywhere during playback to launch a live firecracker burst!
   window.addEventListener('pointerdown', (e) => {
     if (!hasStarted) return;
     if (e.target.closest('button, label, input, .dot')) return;
-    spawnNameRocket(e.clientX, Math.min(e.clientY, VH * 0.42), 0.95);
+    spawnBurst(e.clientX, Math.min(e.clientY, VH * 0.48), false);
   });
 
   // Tap button (or tapping the overlay photo itself) starts the video + song!
@@ -986,13 +817,6 @@
       if (rocketTimer >= 1.35) {
         rocketTimer = 0;
         spawnRegularRocket();
-      }
-
-      // Periodic giant "LANGA" firecracker bursting across the sky!
-      nameTimer += dt;
-      if (nameTimer >= 5.2) {
-        nameTimer = 0;
-        spawnNameRocket(VW * (0.34 + Math.random() * 0.32), VH * (0.18 + Math.random() * 0.14), 1.0);
       }
 
       // Continuous shimmering confetti & glitter rain!
