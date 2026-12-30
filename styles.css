@@ -895,13 +895,29 @@ body {
 .tap-hint {
   position: relative;
   z-index: 2;
+  background: none;
+  border: 1.5px solid rgba(255, 224, 130, 0.45);
+  border-radius: 99px;
+  padding: 8px 20px;
   font-family: var(--font-display);
   font-size: clamp(13px, 1.4vw, 16px);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 236, 170, 0.88);
+  color: rgba(255, 236, 170, 0.94);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.tap-hint:hover {
+  background: rgba(255, 212, 80, 0.16);
+  border-color: rgba(255, 236, 150, 0.9);
+  transform: scale(1.05);
+}
+
+.tap-hint:active {
+  transform: scale(0.96);
 }
 
 /* ============================================================

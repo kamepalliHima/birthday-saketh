@@ -212,6 +212,7 @@
     btnFullscreen: $('btnFullscreen'),
     tapOverlay: $('tapOverlay'),
     btnTapStart: $('btnTapStart'),
+    btnTapHint: $('btnTapHint'),
     toast: $('toast')
   };
 
@@ -782,8 +783,12 @@
     spawnBurst(e.clientX, Math.min(e.clientY, VH * 0.48), false);
   });
 
-  // Tap specifically on the name "Saketh!" starts the video + song!
+  // Tap on "Saketh!" OR "Tap on Saketh ✨" starts the video + song!
   els.btnTapStart.addEventListener('click', (e) => {
+    e.stopPropagation();
+    startExperience();
+  });
+  els.btnTapHint.addEventListener('click', (e) => {
     e.stopPropagation();
     startExperience();
   });
